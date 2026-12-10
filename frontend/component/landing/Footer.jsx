@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import GinjaLogo from './GinjaLogo';
 import GinjaText from './GinjaText';
+import { MessageCircle } from 'lucide-react';
 import { trackDownloadPageClick } from '../../lib/analytics';
 
 export default function Footer() {
@@ -17,7 +18,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
-              Start with unloading your thoughts. Then build clarity, consistency, and shared momentum.
+              Clear your head. Plan your day. Feel lighter.
             </p>
             <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium text-[var(--text-secondary)]">
               <a
@@ -50,9 +51,16 @@ export default function Footer() {
           <div className="flex flex-wrap gap-4 text-sm font-medium text-[var(--text-secondary)]">
             <a href="#why-ginja" className="hover:text-[#ED8522]">Why Ginja</a>
             <a href="#features" className="hover:text-[#ED8522]">Features</a>
-            <a href="#adapts" className="hover:text-[#ED8522]">Adapts To You</a>
+            <a href="#ginja-space" className="hover:text-[#ED8522]">Ginja Space</a>
             <Link href="/blog" className="hover:text-[#ED8522]">Blog</Link>
             <Link href="/download" onClick={() => trackDownloadPageClick('footer_nav')} className="hover:text-[#ED8522]">Download</Link>
+            <Link
+              href="/feedback"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#ED8522]/35 bg-[#FFF1E8] px-3 py-1 font-semibold text-[#A26335] transition-colors hover:border-[#ED8522] hover:text-[#C94B16] dark:bg-[#4A3325] dark:text-[#F1BE90]"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              Share feedback
+            </Link>
           </div>
         </div>
 
@@ -62,6 +70,7 @@ export default function Footer() {
             <Link href="/privacy" className="hover:text-[#ED8522]">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[#ED8522]">Terms of Service</Link>
             <Link href="/support" className="hover:text-[#ED8522]">Support</Link>
+            <Link href="/feedback" className="hover:text-[#ED8522]">Feedback</Link>
             <Link href="/about" className="hover:text-[#ED8522]">About</Link>
             <Link href="/blog" className="hover:text-[#ED8522]">Blog</Link>
             <Link href="/account-deletion" className="hover:text-[#ED8522]">Account Deletion</Link>

@@ -26,13 +26,13 @@ import {
   Star,
   StickyNote,
   Target,
-  UserCheck,
   Users2,
   Waypoints,
   X,
 } from 'lucide-react';
 import PhoneFrame from './ui/PhoneFrame';
-import GinjaAssistanceSection from './GinjaAssistanceSection';
+import GinjaSpaceSection from './GinjaSpaceSection';
+import GinjaSpaceMascot from './GinjaSpaceMascot';
 import {
   ArcOverviewScreen,
   BrainDumpScreen,
@@ -173,9 +173,9 @@ function FinalStoreDownloadButtons() {
 const storySteps = [
   {
     eyebrow: 'Brain Dump',
-    title: 'Unload the mental clutter.',
-    body: 'Tell Ginja what is on your mind. AI turns it into clear next steps without forcing you to know the plan first.',
-    bullets: ['Start with messy thoughts', 'Generate actionable to-dos', 'Add due dates, priority, and categories'],
+    title: 'Empty your head in seconds.',
+    body: 'Type or talk. Ginja hands back clear to-dos.',
+    bullets: ['Messy thoughts welcome', 'Dates and priorities added'],
     screen: 'brainDump',
     tab: 'home',
     navLabel: 'Brain Dump',
@@ -183,9 +183,9 @@ const storySteps = [
   },
   {
     eyebrow: 'Arc',
-    title: 'Build an adaptive journey, not another list.',
-    body: 'Arc turns goals and habits into weekly plans that adjust as life changes, so consistency has room to breathe.',
-    bullets: ['Goal Arc or Habit Arc', 'Week-by-week structure', 'Reflect and adapt as you go'],
+    title: 'Goals that bend, not break.',
+    body: 'Weekly plans for goals and habits that adapt when life happens.',
+    bullets: ['Goal or Habit Arc', 'Adjusts every week'],
     screen: 'arc',
     tab: 'arc',
     navLabel: 'Arc',
@@ -193,9 +193,9 @@ const storySteps = [
   },
   {
     eyebrow: 'Circle',
-    title: 'Bring shared plans out of the group chat.',
-    body: 'Circle gives friends, classmates, family, or teammates one place for shared plans, actions, notes, and accountability.',
-    bullets: ['Plan together with clear ownership', 'Assign actions inside the conversation', 'Keep notes and context beside the plan'],
+    title: 'Group plans that actually happen.',
+    body: 'Get plans out of the group chat. Everyone knows their part.',
+    bullets: ['Assign who does what', 'Notes beside the plan'],
     screen: 'circle',
     tab: 'circle',
     navLabel: 'Circle',
@@ -203,9 +203,9 @@ const storySteps = [
   },
   {
     eyebrow: 'Explore',
-    title: 'Discover something, then plan it together.',
-    body: 'Explore helps you find events, places, and activities that match your interests, then connect them to the people and plans that make them happen.',
-    bullets: ['Find experiences matched to your interests', 'Send ideas into Circle', 'Turn discovery into shared action'],
+    title: 'Find something. Do it together.',
+    body: 'Places and events you’ll love, sent straight to your Circle.',
+    bullets: ['Picked for your interests', 'Share in one tap'],
     screen: 'explore',
     tab: 'arc',
     navLabel: 'Explore',
@@ -213,9 +213,9 @@ const storySteps = [
   },
   {
     eyebrow: 'Calendar Sync',
-    title: 'Calendar Sync',
-    body: 'Keep your plans, events, and to-dos connected in one place.',
-    bullets: ['Connect Google Calendar', 'Import only the events you choose', 'Sync timed to-dos both ways'],
+    title: 'Your calendar, already in sync.',
+    body: 'Events and to-dos side by side. No double booking.',
+    bullets: ['Google Calendar', 'Two-way sync'],
     screen: 'calendarSync',
     tab: 'todo',
     navLabel: 'Calendar',
@@ -223,9 +223,9 @@ const storySteps = [
   },
   {
     eyebrow: 'To-Do',
-    title: 'Turn the day into something you can actually see.',
-    body: 'Calendar and list views keep today, tomorrow, and the things you missed in one calm, legible place.',
-    bullets: ['Switch between calendar and list', 'Track done, upcoming, and overdue', 'Schedule work, health, and personal tasks'],
+    title: 'Your day at a glance.',
+    body: 'List or calendar view. Nothing slips through.',
+    bullets: ['Done, upcoming, overdue', 'List or calendar'],
     screen: 'todo',
     tab: 'todo',
     navLabel: 'To-Do',
@@ -233,9 +233,9 @@ const storySteps = [
   },
   {
     eyebrow: 'You',
-    title: 'Personalization that learns your rhythm.',
-    body: 'You tunes how Ginja supports your day, from reminder tone to quiet hours, interests, and daily rhythm.',
-    bullets: ['Set your tone and interests', 'Choose quiet hours', 'Tune reminders around your rhythm'],
+    title: 'A Ginja that fits you.',
+    body: 'Your tone, your quiet hours, your rhythm.',
+    bullets: ['Pick your reminder tone', 'Set quiet hours'],
     screen: 'you',
     tab: 'you',
     navLabel: 'You',
@@ -246,22 +246,22 @@ const storySteps = [
 const audiences = [
   {
     title: 'Students',
-    body: 'Plan study weeks, manage deadlines, and stay consistent without building complicated systems.',
-    shortBody: 'Study weeks, deadlines, and calm consistency.',
+    body: 'Deadlines and study weeks, without the stress.',
+    shortBody: 'Deadlines without the stress.',
     emoji: '🎓',
     icon: Brain,
   },
   {
     title: 'Professionals',
-    body: 'Balance work, health, admin, and personal goals in one calm place.',
-    shortBody: 'Work, health, admin, and personal goals together.',
+    body: 'Work, health and life admin in one calm place.',
+    shortBody: 'Work and life in one place.',
     emoji: '💼',
     icon: Target,
   },
   {
-    title: 'Small teams and friend groups',
-    body: 'Use Circle to turn conversations into shared actions with owners, notes, and context.',
-    shortBody: 'Shared plans with owners, notes, and context.',
+    title: 'Friends and teams',
+    body: 'Shared plans where everyone knows their part.',
+    shortBody: 'Shared plans that happen.',
     emoji: '🤝',
     icon: Users2,
   },
@@ -269,23 +269,19 @@ const audiences = [
 
 const intelligenceCards = [
   {
-    title: 'Communication style',
-    body: 'Motivational, calm, or direct reminders.',
+    title: 'Your tone',
     icon: MessageCircle,
   },
   {
-    title: 'Mood and rhythm',
-    body: 'Mood check-ins and weekly focus shape nudges.',
+    title: 'Your mood',
     icon: Leaf,
   },
   {
-    title: 'Weather-aware planning',
-    body: 'Outdoor plans shift when the weather changes.',
+    title: 'Weather-aware',
     icon: CloudRain,
   },
   {
     title: 'Quiet hours',
-    body: 'Reminders respect when you do not want to be disturbed.',
     icon: Moon,
   },
 ];
@@ -294,48 +290,48 @@ const connectedLifeSteps = [
   {
     outcome: 'Thought',
     feature: 'Brain Dump',
-    body: 'Too many thoughts in your head? Brain Dump them into clear action.',
+    body: 'Clear your head.',
     icon: Brain,
   },
   {
     outcome: 'Goal',
     feature: 'Arc',
-    body: 'Working toward a goal? Let Arc build the path and adapt it as life changes.',
+    body: 'A path that adapts.',
     icon: ArcIcon,
   },
   {
     outcome: 'People',
     feature: 'Circle',
-    body: 'Bring friends, classmates, family, or teammates into shared plans with notes, actions, and accountability.',
+    body: 'Plan it together.',
     icon: Users2,
   },
   {
     outcome: 'Experience',
     feature: 'Explore',
-    body: 'Discover events, places, and activities that match your interests.',
+    body: 'Find things to do.',
     icon: Compass,
   },
   {
     outcome: 'Schedule',
     feature: 'Calendar Sync',
-    body: 'Fit plans into your real schedule with two-way calendar sync.',
+    body: 'Fits your schedule.',
     icon: CalendarCheck2,
   },
   {
     outcome: 'Adaptation',
     feature: 'Personalization',
-    body: 'Let Ginja learn your rhythm, preferences, and routines over time.',
+    body: 'Learns your rhythm.',
     icon: CircleUserRound,
   },
 ];
 
 const scatteredAppCards = [
-  { label: 'Notes', icon: StickyNote, className: 'lg:left-6 lg:top-12' },
-  { label: 'Tasks', icon: ListChecks, className: 'lg:left-32 lg:bottom-10' },
-  { label: 'Goals', icon: Target, className: 'lg:left-[39%] lg:top-2' },
-  { label: 'Group Chat', icon: MessageCircle, className: 'lg:right-32 lg:bottom-10' },
-  { label: 'Events', icon: Compass, className: 'lg:right-8 lg:top-14' },
-  { label: 'Calendar', icon: CalendarCheck2, className: 'lg:right-[34%] lg:top-28' },
+  { label: 'Notes', icon: StickyNote, className: 'lg:left-2 lg:top-2 lg:-rotate-3' },
+  { label: 'Goals', icon: Target, className: 'lg:left-[calc(50%-4.5rem)] lg:-top-1 lg:rotate-2' },
+  { label: 'Events', icon: Compass, className: 'lg:right-2 lg:top-3 lg:rotate-3' },
+  { label: 'Tasks', icon: ListChecks, className: 'lg:left-3 lg:bottom-1 lg:rotate-2' },
+  { label: 'Calendar', icon: CalendarCheck2, className: 'lg:left-[calc(50%-4.5rem)] lg:-bottom-2 lg:-rotate-2' },
+  { label: 'Group Chat', icon: MessageCircle, className: 'lg:right-3 lg:bottom-0 lg:-rotate-3' },
 ];
 
 const reviewCards = [
@@ -446,7 +442,7 @@ function HeroSocialProofStrip() {
         </div>
         <div className="rounded-[1rem] border border-[#E9D8C7] bg-[#FFFDF9]/86 px-3 py-2 shadow-[0_10px_24px_rgba(80,54,30,0.06)] dark:border-white/10 dark:bg-black/10 sm:rounded-[1.15rem] sm:px-4 sm:py-3">
           <p className="text-[11px] font-semibold text-[var(--text-strong)] xs:text-xs sm:text-sm">Available on {APP_PLATFORMS}</p>
-          <p className="mt-1 hidden text-sm font-medium text-[var(--text-secondary)] sm:block">Built for busy minds, shared plans, and real-life follow-through</p>
+          <p className="mt-1 hidden text-sm font-medium text-[var(--text-secondary)] sm:block">For busy minds and real life</p>
         </div>
       </div>
       <StoreDownloadButtons source="hero social proof" compact className="mt-3 sm:justify-start" />
@@ -747,10 +743,10 @@ function ChaosToClaritySection() {
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A26A3F]">Chaos to clarity</p>
           <h2 className="mt-4 text-balance text-3xl font-semibold leading-tight text-[var(--text-strong)] sm:text-4xl">
-            From scattered thoughts to a day you can actually follow.
+            From a noisy head to a clear day.
           </h2>
           <p className="mt-5 text-pretty text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            Brain Dump everything on your mind. Ginja turns the noise into clear tasks, priorities, and time blocks that fit your day.
+            Dump everything on your mind. Ginja sorts it into a plan you can follow.
           </p>
         </div>
 
@@ -805,15 +801,28 @@ function ChaosToClaritySection() {
 
         <div className="mx-auto mt-10 max-w-4xl rounded-[1.75rem] border border-[var(--border-color)] bg-[linear-gradient(135deg,var(--surface-soft),var(--surface-primary))] p-6 text-center shadow-[0_18px_48px_rgba(44,36,28,0.08)] dark:shadow-[0_18px_48px_rgba(10,8,6,0.28)] sm:p-8">
           <p className="text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            Most apps ask you to organize yourself before you even know where to start.
+            Other apps want you organised first.
           </p>
-          <p className="mt-3 text-xl font-semibold text-[var(--text-strong)]">Ginja starts with the mess.</p>
-          <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            It helps you capture what is on your mind, turn it into action, and build a day that actually fits real life.
-          </p>
+          <p className="mt-2 text-xl font-semibold text-[var(--text-strong)]">Ginja starts with the mess.</p>
         </div>
       </div>
     </AnimatedSection>
+  );
+}
+
+function GinjaSpaceTeaserPill() {
+  return (
+    <a
+      href="#ginja-space"
+      className="group inline-flex items-center gap-2 rounded-full border border-[#ED8522]/25 bg-[#FFF1E8] py-1 pl-1 pr-3.5 text-[11px] font-semibold text-[#A26335] shadow-[0_10px_24px_rgba(237,133,34,0.12)] transition-colors hover:border-[#ED8522]/50 dark:bg-[#4A3325] dark:text-[#F1BE90] sm:text-xs"
+    >
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
+        <GinjaSpaceMascot size={24} />
+      </span>
+      <span className="rounded-full bg-[#ED8522] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-white">New</span>
+      Meet Ginja Space
+      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+    </a>
   );
 }
 
@@ -834,14 +843,9 @@ function HeroSection({ onSeeHowItWorks }) {
         animate="visible"
         variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
       >
-        <motion.span
-          variants={fadeUp}
-          transition={{ duration: 0.48 }}
-          className="inline-flex items-center gap-2 rounded-full border border-[#ED8522]/25 bg-[#FFF1E8] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A26335] shadow-[0_10px_24px_rgba(237,133,34,0.12)] dark:bg-[#4A3325] dark:text-[#F1BE90]"
-        >
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          Free to start
-        </motion.span>
+        <motion.div variants={fadeUp} transition={{ duration: 0.48 }}>
+          <GinjaSpaceTeaserPill />
+        </motion.div>
         <motion.h1
           variants={fadeUp}
           transition={{ duration: 0.48 }}
@@ -901,14 +905,9 @@ function HeroSection({ onSeeHowItWorks }) {
           animate="visible"
           variants={{ visible: { transition: { staggerChildren: 0.09 } } }}
         >
-          <motion.span
-            variants={fadeUp}
-            transition={{ duration: 0.55 }}
-            className="inline-flex items-center gap-2 rounded-full border border-[#ED8522]/25 bg-[#FFF1E8] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#A26335] shadow-[0_10px_28px_rgba(237,133,34,0.14)] dark:bg-[#4A3325] dark:text-[#F1BE90]"
-          >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Free to start
-          </motion.span>
+          <motion.div variants={fadeUp} transition={{ duration: 0.55 }}>
+            <GinjaSpaceTeaserPill />
+          </motion.div>
           <motion.h1
             variants={fadeUp}
             transition={{ duration: 0.55 }}
@@ -922,7 +921,7 @@ function HeroSection({ onSeeHowItWorks }) {
             transition={{ duration: 0.55 }}
             className="mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-[var(--text-secondary)] xs:text-base sm:text-lg lg:mt-6 lg:text-xl"
           >
-            Dump what&apos;s on your mind. Ginja turns it into clear next steps, adaptive plans, shared experiences, and a schedule that keeps up with real life.
+            Say what&apos;s on your mind. Ginja turns it into a calm, clear day — and listens when you just need to talk.
           </motion.p>
           <motion.div variants={fadeUp} transition={{ duration: 0.55 }} className="mt-6 lg:mt-9">
             <div className="flex flex-wrap items-center gap-2 lg:gap-3">
@@ -990,17 +989,11 @@ function FiveAppsProblemSection() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A26A3F]">Five apps problem</p>
           <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold leading-tight text-[var(--text-strong)] sm:text-4xl">
-            Why use five apps when one system can connect everything?
+            Your life is split across six apps.
           </h2>
           <div className="mt-5 max-w-3xl space-y-4 text-pretty text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            <p>Most of us organize life across too many places.</p>
-            <p>
-              One app for notes. One for tasks. One for goals. One for group chats. One for events. One for calendar.
-            </p>
-            <p>
-              The result? Your thoughts, plans, people, and schedule live in separate places.
-            </p>
-            <p className="font-semibold text-[var(--text-strong)]">Ginja brings them together.</p>
+            <p>Notes here. Tasks there. Plans lost in the group chat. Nothing talks to each other.</p>
+            <p className="font-semibold text-[var(--text-strong)]">Ginja puts it all in one place.</p>
           </div>
         </div>
 
@@ -1042,16 +1035,12 @@ function FiveAppsProblemSection() {
           </div>
 
           <div className="relative z-10 mx-auto mt-5 max-w-sm rounded-[1.75rem] border border-[#ED8522]/28 bg-[#FFF8EF]/92 p-5 text-center shadow-[0_24px_64px_rgba(80,54,30,0.15)] backdrop-blur dark:bg-[#2E2018]/92 sm:mt-7 lg:absolute lg:left-1/2 lg:top-1/2 lg:mt-0 lg:-translate-x-1/2 lg:-translate-y-1/2">
-            <motion.div
-              className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ED8522] text-white shadow-[0_18px_34px_rgba(237,133,34,0.25)]"
-              animate={reduceMotion ? undefined : { scale: [1, 1.04, 1] }}
-              transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <Waypoints className="h-6 w-6" aria-hidden="true" />
-            </motion.div>
-            <h3 className="mt-4 text-2xl font-semibold leading-tight text-[var(--text-strong)]">One connected Ginja system</h3>
+            <div className="flex justify-center">
+              <GinjaSpaceMascot size={52} floating waving />
+            </div>
+            <h3 className="mt-4 text-2xl font-semibold leading-tight text-[var(--text-strong)]">Just Ginja</h3>
             <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-              Notes, tasks, goals, people, events, and calendar context finally speak to each other.
+              Thoughts, plans, people and time. Together.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#A26335] dark:text-[#F1BE90]">
               <span>Thought</span>
@@ -1132,9 +1121,9 @@ function StickyProductStory() {
     <section ref={sectionRef} id="features" className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A26A3F]">Product story</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A26A3F]">Inside the app</p>
           <h2 className="mt-4 text-balance text-3xl font-semibold leading-tight text-[var(--text-strong)] sm:text-4xl">
-            From one messy thought to a plan that can keep up.
+            Everything you need. Nothing you don’t.
           </h2>
         </div>
 
@@ -1408,15 +1397,15 @@ function ConnectedLifeSection() {
             Connected system
           </p>
           <h2 id="connected-system-heading" className="mt-5 text-balance text-3xl font-semibold leading-tight text-[var(--text-strong)] sm:text-4xl lg:text-5xl">
-            A system designed to connect everything.
+            One app. Everything connected.
           </h2>
           <p className="mt-5 text-pretty text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            Ginja does not just manage tasks. It connects the way real life actually moves.
+            Each part feeds the next, so nothing gets lost between apps.
           </p>
         </motion.div>
 
         <div className="relative mt-12 hidden overflow-hidden rounded-[2rem] border border-[#E4CDB8] bg-[linear-gradient(135deg,var(--surface-soft),var(--surface-primary))] p-8 shadow-[0_26px_76px_rgba(70,48,30,0.12)] dark:border-[#6B4A31] dark:bg-[linear-gradient(135deg,#3A2A21,#211812)] lg:block">
-          <svg className="pointer-events-none absolute inset-x-8 top-[8.4rem] h-24 w-[calc(100%-4rem)] overflow-visible" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+          <svg className="pointer-events-none absolute inset-x-8 top-[5rem] h-24 w-[calc(100%-4rem)] overflow-visible" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
             <path d="M30 62 C130 8 210 112 310 62 S490 8 590 62 S770 112 870 62 S945 26 970 62" fill="none" stroke="rgba(226,200,175,0.8)" strokeWidth="3" strokeLinecap="round" />
             <motion.path
               d="M30 62 C130 8 210 112 310 62 S490 8 590 62 S770 112 870 62 S945 26 970 62"
@@ -1462,10 +1451,10 @@ function ConnectedLifeSection() {
                 <motion.article
                   key={step.feature}
                   onMouseEnter={() => setActiveIndex(index)}
-                  className={`group relative flex min-h-[275px] flex-col rounded-[1.5rem] border p-4 transition-colors duration-300 ${
+                  className={`group relative flex min-h-[190px] flex-col rounded-[1.5rem] border p-4 transition-colors duration-300 ${
                     isActive
                       ? 'border-[#ED8522]/45 bg-[#FFF8EF] shadow-[0_20px_46px_rgba(80,54,30,0.13)] dark:bg-[#3B2A20]'
-                      : 'border-[var(--border-color)] bg-white/58 shadow-[0_14px_34px_rgba(44,36,28,0.07)] dark:bg-white/[0.05]'
+                      : 'border-[var(--border-color)] bg-[var(--surface-primary)] shadow-[0_14px_34px_rgba(44,36,28,0.07)]'
                   }`}
                   initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                   animate={isInView || reduceMotion ? { opacity: 1, y: isActive ? -4 : 0, scale: isActive ? 1.02 : 1 } : { opacity: 0, y: 20 }}
@@ -1579,36 +1568,6 @@ function ConnectedLifeSection() {
           </div>
         </div>
 
-        <motion.div
-          className="mt-12 border-t border-[var(--border-color)] pt-8"
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A26A3F]">Everything works together</p>
-              <h3 className="mt-3 max-w-xl text-balance text-2xl font-semibold leading-tight text-[var(--text-strong)] sm:text-3xl">
-                Your thoughts, goals, people, experiences, and plans finally connect.
-              </h3>
-            </div>
-            <div className="grid grid-cols-2 gap-2 text-[11px] leading-snug text-[var(--text-secondary)] sm:gap-3 sm:text-sm sm:leading-relaxed">
-              {[
-                'Feeling overwhelmed? Start with Brain Dump.',
-                'Working toward a goal? Let Arc build the path.',
-                'Planning a trip with friends? Create actions so everyone knows what they are responsible for.',
-                'Find an event in Explore? Send it to your Circle.',
-                'Need time for it? Ginja syncs it to your calendar.',
-                'Everything works together.',
-              ].map((item) => (
-                <p key={item} className="rounded-[1rem] border border-[var(--border-color)] bg-[var(--surface-soft)] px-3 py-2.5 font-medium sm:rounded-[1.25rem] sm:px-4 sm:py-3">
-                  {item}
-                </p>
-              ))}
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
@@ -1642,18 +1601,9 @@ const arcFlowScreens = [
   },
 ];
 
-const arcExplanationGroups = [
-  {
-    title: 'Build the arc',
-    steps: ['Choose your focus', 'Select Goal or Habit', 'Ginja AI builds your adaptive plan'],
-  },
-  {
-    title: 'Live with it',
-    steps: ['Progress evolves weekly', 'Reflect and adapt', 'Explore places or events that match your interests'],
-  },
-];
+const arcSteps = ['Pick a goal or habit', 'Ginja builds the plan', 'It adapts each week'];
 
-const arcFeaturePills = ['Goal Arc', 'Habit Arc', 'Weekly reflection', 'Adaptive planning', 'Calendar-aware scheduling'];
+const arcFeaturePills = ['Goal Arc', 'Habit Arc', 'Adapts weekly'];
 
 const circleActions = [
   { owner: 'Sarah', task: 'Book train tickets', status: 'Done', done: true },
@@ -1689,62 +1639,11 @@ const circlePhoneChatMessages = [
   { sender: 'You', text: "I'll confirm the meeting point.", mine: true },
 ];
 
-const circleCopyBlocks = [
-  {
-    title: 'From "we should do that"',
-    body: "to \"it's already happening.\"",
-    icon: Sparkles,
-  },
-  {
-    title: 'Clear responsibility',
-    body: 'Assign actions so everyone knows what they are responsible for.',
-    icon: UserCheck,
-  },
-  {
-    title: 'Context in one place',
-    body: 'Keep notes, chat, and progress together instead of scattered across messages.',
-    icon: StickyNote,
-  },
-  {
-    title: 'Explore becomes action',
-    body: 'Find something in Explore, share it to your Circle, and turn it into a plan in seconds.',
-    icon: Compass,
-  },
-];
-
 const circleUseCases = [
-  {
-    title: 'Study Group',
-    subtitle: 'Exam Prep',
-    icon: BookOpen,
-    stats: ['Chapter notes', 'Practice questions', 'Flashcards'],
-    caption: 'Keep classmates aligned without chasing everyone in group chats.',
-    accent: 'bg-[#FFF1E8] text-[#B65C1D] dark:bg-[#4A3325] dark:text-[#F1BE90]',
-  },
-  {
-    title: 'Fitness Challenge',
-    subtitle: '30 Day Running Challenge',
-    icon: Dumbbell,
-    stats: ['8 members', '112 actions completed', '5 active this week'],
-    caption: 'Build accountability with people who keep you moving.',
-    accent: 'bg-[#EEF5E8] text-[#4E8C06] dark:bg-[#33412B] dark:text-[#BBD89F]',
-  },
-  {
-    title: 'Birthday Planning',
-    subtitle: "James's Birthday Dinner",
-    icon: Gift,
-    stats: ['Venue booked', 'Cake pending', 'Guest list done', 'Playlist pending'],
-    caption: 'Give every plan clear owners, notes, and next steps.',
-    accent: 'bg-[#FFF6E5] text-[#A26335] dark:bg-[#4A3325] dark:text-[#F1BE90]',
-  },
-  {
-    title: 'Startup Team',
-    subtitle: 'Product Review Sprint',
-    icon: Users2,
-    stats: ['Pitch deck reviewed', 'Landing page feedback', 'Investor notes', 'Next demo assigned'],
-    caption: 'Keep a small team aligned while feedback turns into clear next steps.',
-    accent: 'bg-[#FFF6E5] text-[#A26335] dark:bg-[#4A3325] dark:text-[#F1BE90]',
-  },
+  { title: 'Study groups', icon: BookOpen, accent: 'bg-[#FFF1E8] text-[#B65C1D] dark:bg-[#4A3325] dark:text-[#F1BE90]' },
+  { title: 'Fitness challenges', icon: Dumbbell, accent: 'bg-[#EEF5E8] text-[#4E8C06] dark:bg-[#33412B] dark:text-[#BBD89F]' },
+  { title: 'Birthdays', icon: Gift, accent: 'bg-[#FFF6E5] text-[#A26335] dark:bg-[#4A3325] dark:text-[#F1BE90]' },
+  { title: 'Small teams', icon: Users2, accent: 'bg-[#EEF1FA] text-[#4D5FA8] dark:bg-[#2E3242] dark:text-[#AFC0EE]' },
 ];
 
 function ArcExploreLightMockup({ compact = false }) {
@@ -1825,7 +1724,7 @@ function ArcFlowVisual({ reduceMotion, compact = false }) {
 
   return (
     <div ref={flowRef} className={`relative flex flex-col items-center ${compact ? 'w-[150px] xs:w-[174px] sm:w-[216px]' : 'w-[460px]'}`}>
-      <div className={`${compact ? 'absolute inset-y-8 right-3 w-24' : 'absolute inset-y-16 right-8 w-72'} rounded-full bg-[#ED8522]/18 blur-3xl`} />
+      <div className={`${compact ? 'absolute inset-y-8 right-3 w-24' : 'absolute inset-y-16 right-8 w-72'} rounded-full bg-[#ED8522]/[0.06] blur-3xl`} />
       <div className={`relative overflow-hidden border border-white/15 bg-[#090909] p-1 shadow-[0_24px_58px_rgba(0,0,0,0.34)] ${compact ? 'rounded-[1.6rem]' : 'rounded-[2rem] shadow-[0_30px_80px_rgba(0,0,0,0.42)]'}`}>
         <div className={`relative aspect-[1284/2778] overflow-hidden ${screenWidthClass} ${screenRadiusClass}`}>
           {arcFlowScreens.map((screen, index) => (
@@ -1895,7 +1794,7 @@ function ArcShowcase() {
 
   return (
     <AnimatedSection id="arc" className="px-4 py-16 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-[#E3CBB5] bg-[radial-gradient(circle_at_82%_18%,rgba(237,133,34,0.17),transparent_30%),linear-gradient(135deg,#FFF9F2,#F5E8DA_54%,#FBF6EF)] shadow-[0_18px_48px_rgba(70,48,30,0.08)] dark:border-[#6B4A31] dark:bg-[radial-gradient(circle_at_82%_18%,rgba(237,133,34,0.24),transparent_30%),linear-gradient(135deg,#11100F,#2B1D15_54%,#090807)]">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-[var(--border-color)] bg-[linear-gradient(135deg,var(--surface-soft),var(--surface-primary))] shadow-[0_20px_54px_rgba(44,36,28,0.08)] dark:shadow-[0_18px_52px_rgba(10,8,6,0.34)]">
         <div className="grid grid-cols-[minmax(0,1fr)_150px] items-center gap-3 p-4 xs:grid-cols-[minmax(0,1fr)_174px] sm:grid-cols-[minmax(0,1fr)_216px] sm:p-6 lg:hidden">
           <div className="min-w-0">
             <p className="inline-flex items-center gap-1.5 rounded-full border border-[#ED8522]/35 bg-[#ED8522]/12 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A26335] dark:text-[#F1BE90]">
@@ -1906,10 +1805,7 @@ function ArcShowcase() {
               Meet Ginja Arc.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#6A5544] dark:text-[#D9C3AE]">
-              Adaptive weekly journeys for goals and habits that change with real life.
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-[#6A5544] dark:text-[#D9C3AE] xs:text-sm">
-              Choose a goal or habit, set your rhythm, and let Ginja build a realistic weekly plan. Reflect, adjust, and keep moving even when life changes.
+              Goals and habits that adapt to your real week.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {arcFeaturePills.map((pill) => (
@@ -1935,10 +1831,7 @@ function ArcShowcase() {
               Meet Ginja Arc.
             </h2>
             <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-[#6A5544] dark:text-[#D9C3AE]">
-              Adaptive weekly journeys for goals and habits that change with real life.
-            </p>
-            <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-[#6A5544] dark:text-[#D9C3AE]">
-              Choose a goal or habit, set your rhythm, and let Ginja build a realistic weekly plan. Reflect, adjust, and keep moving even when life changes.
+              Goals and habits that adapt to your real week.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {arcFeaturePills.map((pill) => (
@@ -1949,10 +1842,10 @@ function ArcShowcase() {
             </div>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <FeatureCard icon={Target} title="Goal Arc" body="Reach something meaningful with milestones, timelines, and weekly adaptation.">
+              <FeatureCard icon={Target} title="Goal Arc" body="Hit a target with milestones that flex.">
                 <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#A26335] dark:text-[#F1BE90]">Outcome-focused · Time-bound</p>
               </FeatureCard>
-              <FeatureCard icon={Repeat2} title="Habit Arc" body="Build something sustainable through rhythm, identity, and consistency." delay={0.08}>
+              <FeatureCard icon={Repeat2} title="Habit Arc" body="Build a routine that actually sticks." delay={0.08}>
                 <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#4E8C06] dark:text-[#BBD89F]">Repeatable · Sustainable</p>
               </FeatureCard>
             </div>
@@ -1963,35 +1856,18 @@ function ArcShowcase() {
           </div>
         </div>
 
-        <div className="border-t border-[#E3CBB5] bg-white/24 px-4 py-5 dark:border-white/10 dark:bg-black/10 sm:px-8 lg:px-12 lg:py-8">
-          <div className="grid grid-cols-2 gap-3 text-xs font-semibold text-[#3A2A20] dark:text-[#F4E9DD] lg:gap-4 lg:text-sm">
-            {arcExplanationGroups.map((group, groupIndex) => (
-              <motion.div
-                key={group.title}
-                className="rounded-2xl border border-[#E3CBB5] bg-white/45 p-3 dark:border-white/10 dark:bg-white/[0.05] lg:p-4"
-                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.45 }}
-                transition={{ duration: 0.48, delay: groupIndex * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.14em] text-[#A26335] dark:text-[#F1BE90] lg:text-[11px]">
-                  {group.title}
-                </p>
-                <div className="grid gap-2">
-                  {group.steps.map((step, stepIndex) => {
-                    const itemNumber = groupIndex * 3 + stepIndex + 1;
-
-                    return (
-                      <div key={step} className="rounded-xl border border-[#E7D2BD] bg-white/55 px-3 py-2.5 dark:border-white/[0.08] dark:bg-black/10">
-                        <span className="mr-2 text-[#ED8522]">{itemNumber}.</span>
-                        {step}
-                      </div>
-                    );
-                  })}
-                </div>
-              </motion.div>
+        <div className="border-t border-[var(--border-color)] px-4 py-4 dark:border-white/10 dark:bg-black/10 sm:px-8 lg:px-12 lg:py-5">
+          <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#3A2A20] dark:text-[#F4E9DD] sm:text-sm">
+            {arcSteps.map((step, index) => (
+              <React.Fragment key={step}>
+                {index > 0 ? <ArrowRight className="h-3.5 w-3.5 text-[#C59B76]" aria-hidden="true" /> : null}
+                <li className="rounded-full border border-[#E3CBB5] bg-white/55 px-3 py-1.5 dark:border-white/10 dark:bg-white/[0.05]">
+                  <span className="mr-1 text-[#ED8522]">{index + 1}.</span>
+                  {step}
+                </li>
+              </React.Fragment>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </AnimatedSection>
@@ -2001,12 +1877,11 @@ function ArcShowcase() {
 function CircleExploreCard({ reduceMotion, active }) {
   return (
     <motion.article
-      className="relative overflow-hidden rounded-[1.5rem] border border-[#E3CBB5] bg-white/76 p-3 shadow-[0_22px_58px_rgba(80,54,30,0.13)] backdrop-blur dark:border-white/10 dark:bg-white/[0.06] sm:rounded-[1.75rem] sm:p-6"
+      className="relative overflow-hidden rounded-[1.5rem] border border-[var(--border-color)] bg-[var(--surface-primary)] p-3 shadow-[0_14px_34px_rgba(44,36,28,0.07)] dark:border-white/10 dark:bg-white/[0.06] sm:rounded-[1.75rem] sm:p-6"
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       animate={active ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: reduceMotion ? 0 : 0.52, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(237,133,34,0.16),transparent_34%)]" />
       <div className="relative">
         <div className="flex items-center justify-between gap-2 sm:gap-4">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#ED8522]/24 bg-[#FFF1E8] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#A26335] dark:bg-[#4A3325] dark:text-[#F1BE90]">
@@ -2339,22 +2214,12 @@ function AnimatedCirclePlanMockup({ reduceMotion, active }) {
       transition={{ duration: reduceMotion ? 0 : 0.58, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="relative">
-        <div className="absolute inset-y-10 right-0 w-40 rounded-full bg-[#ED8522]/18 blur-3xl" />
+        
         <PhoneFrame activeTab="circle" className="relative z-10 w-[268px] xs:w-[286px] sm:w-[318px]">
           <CirclePhoneScreen active={active} reduceMotion={reduceMotion} />
         </PhoneFrame>
       </div>
 
-      <div className="mt-4 w-full rounded-[1.35rem] border border-[#E3CBB5] bg-white/58 p-4 text-center shadow-[0_14px_34px_rgba(70,48,30,0.08)] dark:border-white/10 dark:bg-white/[0.05]">
-        <p className="text-sm font-semibold leading-snug text-[#241B15] dark:text-[#FFF7EF]">
-          From &ldquo;we should do that&rdquo; to &ldquo;everyone knows what to do next.&rdquo;
-        </p>
-        <div className="mt-3 grid grid-cols-3 gap-2 text-[10px] font-bold uppercase tracking-[0.1em] text-[#A26335] dark:text-[#F1BE90]">
-          {['Find in Explore', 'Share to Circle', 'Turn into a plan'].map((item) => (
-            <span key={item} className="rounded-2xl border border-[#E3CBB5] bg-white/52 px-2 py-2 dark:border-white/10 dark:bg-white/[0.05]">{item}</span>
-          ))}
-        </div>
-      </div>
     </motion.article>
   );
 }
@@ -2362,7 +2227,7 @@ function AnimatedCirclePlanMockup({ reduceMotion, active }) {
 function CirclePlanMockup({ reduceMotion, active }) {
   return (
     <motion.article
-      className="relative overflow-hidden rounded-[1.5rem] border border-[#D8C3AF] bg-[#F8F1E8] p-1.5 shadow-[0_28px_78px_rgba(80,54,30,0.18)] dark:border-white/10 dark:bg-[#17120F] sm:rounded-[2rem] sm:p-2"
+      className="relative overflow-hidden rounded-[1.5rem] border border-[#D8C3AF] bg-[#F8F1E8] p-1.5 shadow-[0_18px_46px_rgba(44,36,28,0.1)] dark:border-white/10 dark:bg-[#17120F] sm:rounded-[2rem] sm:p-2"
       initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.97 }}
       animate={active ? { opacity: 1, y: 0, scale: 1 } : undefined}
       transition={{ duration: reduceMotion ? 0 : 0.58, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -2497,35 +2362,6 @@ function CircleCompletionCard({ reduceMotion, active }) {
   );
 }
 
-function CircleUseCaseCard({ item, index, reduceMotion }) {
-  const Icon = item.icon;
-
-  return (
-    <motion.article
-      className="group rounded-[1.35rem] border border-[var(--border-color)] bg-[linear-gradient(180deg,var(--surface-primary),var(--surface-soft))] p-3 shadow-[0_14px_34px_rgba(44,36,28,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#ED8522]/35 hover:shadow-[0_22px_52px_rgba(80,54,30,0.12)] dark:shadow-[0_18px_42px_rgba(12,8,5,0.28)] sm:rounded-[1.5rem] sm:p-5"
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{ duration: reduceMotion ? 0 : 0.48, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <span className={`flex h-9 w-9 items-center justify-center rounded-2xl sm:h-11 sm:w-11 ${item.accent}`}>
-          <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-        </span>
-        <span className="h-2 w-2 rounded-full bg-[#ED8522]/34 transition-transform duration-300 group-hover:scale-[1.8]" />
-      </div>
-      <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-[#A26335] dark:text-[#F1BE90] sm:mt-5 sm:text-[11px]">{item.title}</p>
-      <h3 className="mt-2 text-base font-semibold leading-tight text-[var(--text-strong)] sm:text-lg">{item.subtitle}</h3>
-      <div className="mt-3 grid gap-1.5 sm:mt-4 sm:gap-2">
-        {item.stats.map((stat) => (
-          <p key={stat} className="rounded-xl border border-[var(--border-color)] bg-white/48 px-2 py-1.5 text-[10px] font-semibold text-[var(--text-secondary)] dark:bg-white/[0.04] sm:px-3 sm:py-2 sm:text-xs">{stat}</p>
-        ))}
-      </div>
-      <p className="mt-3 text-xs font-medium leading-relaxed text-[var(--text-secondary)] sm:mt-4 sm:text-sm">{item.caption}</p>
-    </motion.article>
-  );
-}
-
 function CircleShowcase() {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef(null);
@@ -2534,86 +2370,44 @@ function CircleShowcase() {
   return (
     <AnimatedSection id="circle" className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-24" aria-label="Ginja Circle shared planning section">
       <div ref={sectionRef} className="mx-auto max-w-7xl">
-        <div className="overflow-hidden rounded-[2rem] border border-[#E3CBB5] bg-[radial-gradient(circle_at_20%_18%,rgba(237,133,34,0.16),transparent_30%),radial-gradient(circle_at_82%_24%,rgba(135,182,106,0.13),transparent_26%),linear-gradient(135deg,#FFF9F2,#F5E8DA_54%,#FBF6EF)] shadow-[0_26px_76px_rgba(80,54,30,0.14)] dark:border-[#6B4A31] dark:bg-[radial-gradient(circle_at_20%_18%,rgba(237,133,34,0.22),transparent_30%),radial-gradient(circle_at_82%_24%,rgba(135,182,106,0.12),transparent_26%),linear-gradient(135deg,#11100F,#2B1D15_54%,#090807)]">
-          <div className="grid gap-6 p-4 sm:gap-10 sm:p-8 lg:grid-cols-[0.82fr_1.18fr] lg:p-12">
+        <div className="overflow-hidden rounded-[2rem] border border-[var(--border-color)] bg-[linear-gradient(135deg,var(--surface-soft),var(--surface-primary))] shadow-[0_20px_54px_rgba(44,36,28,0.08)] dark:shadow-[0_18px_52px_rgba(10,8,6,0.34)]">
+          <div className="grid gap-6 p-4 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-end lg:p-12 lg:pb-6">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-[#ED8522]/35 bg-[#ED8522]/12 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#A26335] dark:text-[#F1BE90]">
                 <Users2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Shared momentum
+                Ginja Circle
               </p>
               <h2 className="mt-4 max-w-2xl text-balance text-3xl font-semibold leading-tight text-[#241B15] dark:text-[#FFF7EF] sm:mt-5 sm:text-5xl">
-                Life happens with other people. Your plans should too.
+                Plans with friends, minus the chaos.
               </h2>
               <p className="mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-[#6A5544] dark:text-[#D9C3AE] sm:mt-5 sm:text-lg">
-                Most plans do not fail because people do not care.
+                Group plans fail when nobody knows who&apos;s doing what. Circle fixes that.
               </p>
-              <div className="mt-5 space-y-2 text-sm leading-relaxed text-[#6A5544] dark:text-[#D9C3AE] sm:mt-6 sm:text-base">
-                <p>They fail because nobody knows who is doing what.</p>
-                <p className="font-semibold text-[#241B15] dark:text-[#FFF7EF]">Circle gives every shared goal a home.</p>
-                <p className="font-semibold text-[#A26335] dark:text-[#F1BE90]">Assign actions. Share notes. Follow through together.</p>
-              </div>
-              <p className="mt-5 rounded-[1.25rem] border border-[#E3CBB5] bg-white/48 px-4 py-3 text-sm font-semibold leading-relaxed text-[#6A5544] shadow-[0_12px_28px_rgba(70,48,30,0.07)] dark:border-white/10 dark:bg-white/[0.05] dark:text-[#D9C3AE] sm:text-base">
-                Used for study groups, fitness challenges, birthday plans, trips, and small team accountability.
-              </p>
+              <p className="mt-4 text-sm font-semibold text-[#A26335] dark:text-[#F1BE90] sm:text-base">Assign it. Note it. Do it together.</p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 sm:gap-3">
-              {circleCopyBlocks.map((block, index) => {
-                const Icon = block.icon;
-
+            <ul className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end">
+              {circleUseCases.map((item) => {
+                const Icon = item.icon;
                 return (
-                  <motion.article
-                    key={block.title}
-                    className="rounded-[1.15rem] border border-[#E3CBB5] bg-white/52 p-3 shadow-[0_12px_28px_rgba(70,48,30,0.07)] backdrop-blur dark:border-white/10 dark:bg-white/[0.05] sm:rounded-[1.35rem] sm:p-4"
-                    initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.45 }}
-                    transition={{ duration: reduceMotion ? 0 : 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#FFF1E8] text-[#ED8522] dark:bg-[#4A3325] dark:text-[#F1BE90] sm:h-10 sm:w-10">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-3 text-sm font-semibold leading-tight text-[#241B15] dark:text-[#FFF7EF] sm:mt-4 sm:text-lg">{block.title}</h3>
-                    <p className="mt-2 text-xs font-medium leading-relaxed text-[#6A5544] dark:text-[#D9C3AE] sm:text-sm">{block.body}</p>
-                  </motion.article>
+                  <li key={item.title} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${item.accent}`}>
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    {item.title}
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </div>
 
-          <div className="border-t border-[#E3CBB5] bg-white/24 p-4 dark:border-white/10 dark:bg-black/10 sm:p-8 lg:p-10">
-            <div className="mb-5 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.13em] text-[#A26335] dark:text-[#F1BE90] sm:mb-7 sm:text-[11px]">
-              {['Discover', 'Shared Plan', 'Responsibility', 'Follow-through', 'Experience'].map((step, index) => (
-                <React.Fragment key={step}>
-                  {index > 0 && <ArrowRight className="h-3.5 w-3.5 text-[#C59B76]" aria-hidden="true" />}
-                  <span className="rounded-full border border-[#E3CBB5] bg-white/48 px-3 py-1.5 dark:border-white/10 dark:bg-white/[0.05]">{step}</span>
-                </React.Fragment>
-              ))}
-            </div>
-
+          <div className="border-t border-[var(--border-color)] p-4 dark:border-white/10 dark:bg-black/10 sm:p-8 lg:p-10">
             <div className="grid gap-3 lg:grid-cols-[minmax(0,0.78fr)_96px_minmax(0,1.22fr)] lg:items-center lg:gap-6">
               <CircleExploreCard reduceMotion={reduceMotion} active={isInView} />
               <CircleConnector reduceMotion={reduceMotion} active={isInView} />
-              <div>
-                <AnimatedCirclePlanMockup reduceMotion={reduceMotion} active={isInView} />
-                <motion.blockquote
-                  className="mt-4 rounded-[1.35rem] border border-[#E3CBB5] bg-white/62 p-4 text-sm font-semibold leading-relaxed text-[#5F4634] shadow-[0_16px_36px_rgba(80,54,30,0.09)] backdrop-blur dark:border-white/10 dark:bg-white/[0.06] dark:text-[#F4E6D8] sm:text-base"
-                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                  animate={isInView || reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  &ldquo;Circle turns &lsquo;we should do this&rsquo; into clear owners, notes, and next steps.&rdquo;
-                </motion.blockquote>
-              </div>
+              <AnimatedCirclePlanMockup reduceMotion={reduceMotion} active={isInView} />
             </div>
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
-          {circleUseCases.map((item, index) => (
-            <CircleUseCaseCard key={item.title} item={item} index={index} reduceMotion={reduceMotion} />
-          ))}
-        </div>
       </div>
     </AnimatedSection>
   );
@@ -2643,7 +2437,7 @@ function AudienceSection() {
         >
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A26A3F]">Who Ginja is for</p>
           <h2 className="mt-4 text-balance text-2xl font-semibold leading-tight text-[var(--text-strong)] sm:text-4xl">
-            A calm planning system for real, shifting lives.
+            Made for real, busy lives.
           </h2>
         </motion.div>
 
@@ -2684,43 +2478,32 @@ function IntelligenceSection() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <AnimatedSection id="adapts" className="px-4 py-12 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A26A3F]">Adaptive intelligence</p>
-            <h2 className="mt-4 text-balance text-2xl font-semibold leading-tight text-[var(--text-strong)] sm:text-4xl">
-              Other apps track your to-dos. Ginja learns how to support you.
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 gap-2 sm:hidden">
-            {intelligenceCards.map((item, index) => {
-              const Icon = item.icon;
-
-              return (
-                <motion.article
-                  key={item.title}
-                  className="rounded-[1.25rem] border border-[var(--border-color)] bg-[var(--surface-primary)] p-3 shadow-[0_10px_24px_rgba(44,36,28,0.06)]"
-                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.42, delay: index * 0.04, ease: 'easeOut' }}
-                >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#FFF1E8] text-[#ED8522] dark:bg-[#4A3325]">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-3 text-sm font-semibold leading-tight text-[var(--text-strong)]">{item.title}</h3>
-                  <p className="mt-2 text-[11px] font-medium leading-relaxed text-[var(--text-secondary)]">{item.body}</p>
-                </motion.article>
-              );
-            })}
-          </div>
-          <div className="hidden gap-4 sm:grid sm:grid-cols-2">
-            {intelligenceCards.map((item, index) => (
-              <FeatureCard key={item.title} {...item} delay={index * 0.05} />
-            ))}
-          </div>
-        </div>
+    <AnimatedSection id="adapts" className="px-4 py-10 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-4xl text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A26A3F]">Made for you</p>
+        <h2 className="mt-3 text-balance text-2xl font-semibold leading-tight text-[var(--text-strong)] sm:text-4xl">
+          Other apps track tasks. Ginja learns you.
+        </h2>
+        <ul className="mt-7 flex flex-wrap justify-center gap-2 sm:gap-3">
+          {intelligenceCards.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <motion.li
+                key={item.title}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--surface-primary)] py-2 pl-2 pr-4 text-sm font-semibold text-[var(--text-strong)] shadow-[0_8px_20px_rgba(44,36,28,0.06)]"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF1E8] text-[#ED8522] dark:bg-[#4A3325]">
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                {item.title}
+              </motion.li>
+            );
+          })}
+        </ul>
       </div>
     </AnimatedSection>
   );
@@ -2844,11 +2627,8 @@ function PremiumReviewsSection() {
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A26A3F]">Real users. Real momentum.</p>
           <h2 className="mt-4 text-balance text-3xl font-semibold leading-tight text-[var(--text-strong)] sm:text-4xl">
-            Loved by people who plan, collaborate, and follow through.
+            Loved by busy minds.
           </h2>
-          <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            Ginja helps people clear their head, build adaptive plans, and stay accountable with others.
-          </p>
         </div>
 
         <div className="-mx-4 mt-10 flex snap-x gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
@@ -2877,14 +2657,23 @@ function FounderNoteSection() {
           I built Ginja after feeling behind in every app.
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-          I had notes open, reminders open, and to-do lists open and still ended most days feeling scattered. The problem was not a lack of tools. The tools wanted structure before I had clarity. Ginja starts where real life starts: unload your plan, get a clear path, and keep moving with support that adapts as your days change.
+          Notes, reminders and to-do lists open, and I still ended most days scattered. The tools wanted structure before I had clarity. So I built Ginja to start with the mess.
         </p>
-        <Link
-          href="/about"
-          className="mt-7 inline-flex rounded-full border border-[var(--border-color)] bg-[var(--surface-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-200 hover:brightness-105"
-        >
-          Read why I built Ginja
-        </Link>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <Link
+            href="/about"
+            className="inline-flex rounded-full border border-[var(--border-color)] bg-[var(--surface-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-200 hover:brightness-105"
+          >
+            Read why I built Ginja
+          </Link>
+          <Link
+            href="/feedback"
+            className="inline-flex items-center gap-2 rounded-full bg-[#ED8522] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_12px_28px_rgba(237,133,34,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C94B16]"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Tell me what to improve
+          </Link>
+        </div>
       </div>
     </AnimatedSection>
   );
@@ -2903,7 +2692,7 @@ function FinalCTASection() {
               Join {DOWNLOAD_COUNT} people building calmer momentum with Ginja.
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#6A5544] dark:text-[#D9C3AE] sm:text-base lg:mt-5 lg:text-lg">
-              Ginja helps you unload, organize, adapt, and follow through without making productivity feel heavy.
+              Clear your head, plan your day, and feel lighter. Free to start.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {finalTrustItems.map((item) => (
@@ -2979,10 +2768,10 @@ export default function PremiumHomepage({ onSeeHowItWorks }) {
     <>
       <HeroSection onSeeHowItWorks={scrollToStory} />
       <ChaosToClaritySection />
-      <GinjaAssistanceSection />
+      <GinjaSpaceSection />
       <FiveAppsProblemSection />
-      <PremiumReviewsSection />
       <ConnectedLifeSection />
+      <PremiumReviewsSection />
       <div ref={storyRef}>
         <StickyProductStory />
       </div>

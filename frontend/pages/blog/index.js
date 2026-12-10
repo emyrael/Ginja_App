@@ -16,7 +16,7 @@ export default function BlogIndexPage({ posts }) {
       name: 'Ginja',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://ginja.io/logo/flame-icon.png',
+        url: 'https://ginja.io/logo/ginja-mascot.png',
       },
     },
   };
@@ -43,14 +43,14 @@ export default function BlogIndexPage({ posts }) {
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://ginja.io/blog" />
-        <meta property="og:image" content="https://ginja.io/logo/flame-icon.png" />
+        <meta property="og:image" content="https://ginja.io/logo/ginja-mascot.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Ginja Blog | Mental Clarity and Productivity Systems" />
         <meta
           name="twitter:description"
           content="Read practical guides on Notion vs Ginja, ADHD productivity, brain dumps, and calm systems that reduce overwhelm and improve follow-through."
         />
-        <meta name="twitter:image" content="https://ginja.io/logo/flame-icon.png" />
+        <meta name="twitter:image" content="https://ginja.io/logo/ginja-mascot.png" />
       </Head>
 
       <script

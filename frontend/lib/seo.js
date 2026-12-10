@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://ginja.io';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/logo/flame-icon.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/logo/ginja-mascot.png`;
 
 export function normalizeCanonicalPath(path = '/') {
   const pathWithoutQuery = path.split(/[?#]/)[0] || '/';

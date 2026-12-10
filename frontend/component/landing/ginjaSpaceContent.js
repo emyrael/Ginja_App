@@ -1,0 +1,33 @@
+export const GINJA_SPACE_CONTENT = {
+  eyebrow: 'New · Ginja Space',
+  headline: 'Not every thought is a to-do.',
+  body: 'Some days you don’t need a plan. You need to let it out. Ginja Space is a calm place to vent, think out loud and feel lighter.',
+  pillars: [
+    { key: 'vent', title: 'Vent freely', body: 'Type or talk. Say it messy.' },
+    { key: 'heard', title: 'Feel heard', body: 'Ginja listens. No judgement.' },
+    { key: 'day', title: 'Knows your day', body: 'Gentle check-ins, never pushy.' },
+  ],
+  extra: 'Need a breather? Quick games are one tap away.',
+  cta: 'Try Ginja Space',
+  pricingNote: 'Free every day. Unlimited with Premium.',
+  disclaimer: 'A supportive companion, not therapy. In a crisis, contact local emergency services.',
+  conversation: {
+    greeting: 'Hey Alex 👋 Life doing too much? Tell me everything.',
+    vent: 'Work ran late, I skipped lunch and my head is just… noisy.',
+    reflect: 'That’s a lot for one day. No wonder it feels loud. What’s sitting heaviest?',
+    worry: 'Tomorrow’s presentation. I feel so behind.',
+    reassure: 'That makes sense. But look at today:',
+    reassureAfter: 'You’re not as behind as it feels 🧡',
+    realise: 'Huh. I guess that’s true.',
+    offer: 'Want to keep talking, or take a little breather?',
+    choice: 'Keep talking. This helps.',
+    checkIn: 'I’m here. Gym is in 40 min. Still up for it, or rest tonight? No wrong answer.',
+    goodbye: 'Rest tonight. Thanks Ginja 🧡',
+  },
+  todayDone: [
+    { title: 'Client call', done: true },
+    { title: 'Send invoice', done: true },
+    { title: 'Draft slides', done: true },
+    { title: 'Gym', time: '7:00 PM' },
+  ],
+};

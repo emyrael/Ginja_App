@@ -82,7 +82,7 @@ export default function DynamicBlogArticlePage({ article }) {
       name: 'Ginja',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://ginja.io/logo/flame-icon.png',
+        url: 'https://ginja.io/logo/ginja-mascot.png',
       },
     },
     datePublished: publishedTime,

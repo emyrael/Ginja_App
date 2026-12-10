@@ -5,10 +5,11 @@ import GinjaText from './GinjaText';
 import { trackDownloadPageClick } from '../../lib/analytics';
 
 const navItems = [
+  { href: '#ginja-space', label: 'Space' },
   { href: '#features', label: 'Features' },
   { href: '#arc', label: 'Arc' },
   { href: '#circle', label: 'Circle' },
-  { href: '/about', label: 'About' },
+  { href: '/about', label: 'About', hideOnMobile: true },
   { href: '/blog', label: 'Blog' },
 ];
 
@@ -30,7 +31,7 @@ export default function NavigationTabs() {
             <a
               key={item.href}
               href={item.href}
-              className="shrink-0 rounded-full px-0.5 py-1 leading-none transition-colors duration-200 hover:text-[#ED8522] md:hover:text-[var(--text-primary)]"
+              className={`${item.hideOnMobile ? 'hidden sm:inline' : ''} shrink-0 rounded-full px-0.5 py-1 leading-none transition-colors duration-200 hover:text-[#ED8522] md:hover:text-[var(--text-primary)]`}
             >
               {item.label}
             </a>

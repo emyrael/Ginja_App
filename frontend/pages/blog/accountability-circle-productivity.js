@@ -13,7 +13,7 @@ export default function AccountabilityCircleProductivityPage() {
     '@type': 'Article',
     headline: title,
     description: metaDescription,
-    image: 'https://ginja.io/logo/flame-icon.png',
+    image: 'https://ginja.io/logo/ginja-mascot.png',
     author: {
       '@type': 'Organization',
       name: 'Ginja',
@@ -23,7 +23,7 @@ export default function AccountabilityCircleProductivityPage() {
       name: 'Ginja',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://ginja.io/logo/flame-icon.png',
+        url: 'https://ginja.io/logo/ginja-mascot.png',
       },
     },
     datePublished: publishedTime,
